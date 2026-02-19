@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhilHealth Shield Enterprise 2026 — Underwriting Platform</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  --navy-950: #050d1f;
+  --navy-900: #081530;
+  --navy-800: #0d2147;
+  --card-bg:  #0a1828;
+  --card-bg2: #0e1f38;
+  --card-border: rgba(255,255,255,0.09);
+  --card-border-strong: rgba(255,255,255,0.18);
+  --sidebar-w: 220px;
+
+  --text-100: #ffffff;
+  --text-200: #e8edf8;
+  --text-300: #b8c5df;
+  --text-400: #7e96b8;
+  --text-500: #4a6080;
+
+  --emerald:       #10c98f;
+  --emerald-light: #3ddfab;
+  --emerald-dark:  #0a9e70;
+  --emerald-bg:    rgba(16,201,143,0.1);
+  --emerald-bdr:   rgba(16,201,143,0.28);
+
+  --blue:       #2b7fff;
+  --blue-light: #5fa8ff;
+  --blue-dark:  #1a5fd4;
+  --blue-bg:    rgba(43,127,255,0.1);
+  --blue-bdr:   rgba(43,127,255,0.28);
+
+  --risk-low:      #10c98f;
+  --risk-low-bg:   rgba(16,201,143,0.12);
+  --risk-low-bdr:  rgba(16,201,143,0.32);
+  --risk-mod:      #f5a623;
+  --risk-mod-bg:   rgba(245,166,35,0.12);
+  --risk-mod-bdr:  rgba(245,166,35,0.32);
+  --risk-high:     #f26522;
+  --risk-high-bg:  rgba(242,101,34,0.12);
+  --risk-high-bdr: rgba(242,101,34,0.32);
+  --risk-crit:     #e8323e;
+  --risk-crit-bg:  rgba(232,50,62,0.12);
+  --risk-crit-bdr: rgba(232,50,62,0.32);
+
+  --shadow-sm: 0 2px 10px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 28px rgba(0,0,0,0.5);
+  --shadow-lg: 0 8px 48px rgba(0,0,0,0.6);
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--navy-950);
+  color: var(--text-200);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Background ─────────────────────────── */
+.bg-mesh {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+}
+.bg-mesh::before {
+  content: '';
+  position: absolute;
+  width: 1100px; height: 900px;
+  top: -300px; left: -300px;
+  background: radial-gradient(ellipse, rgba(43,127,255,0.09) 0%, transparent 60%);
+}
+.bg-mesh::after {
+  content: '';
+  position: absolute;
+  width: 900px; height: 800px;
+  bottom: -250px; right: -250px;
+  background: radial-gradient(ellipse, rgba(16,201,143,0.08) 0%, transparent 60%);
+}
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+/* ════════════════════════════════════════════
+   ENTERPRISE LAYOUT — Sidebar + Main
+════════════════════════════════════════════ */
+.app-shell {
+  position: relative; z-index: 1;
+  display: flex; min-height: 100vh;
+}
+
+/* ─── Sidebar ─────────────────────────────── */
+.sidebar {
+  width: var(--sidebar-w);
+  background: rgba(8,21,48,0.95);
+  border-right: 1px solid var(--card-border);
+  display: flex; flex-direction: column;
+  position: fixed; top: 0; left: 0; bottom: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s;
+}
+.sidebar-logo {
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid var(--card-border);
+  display: flex; align-items: center; gap: 10px;
+}
+.sidebar-logo-icon {
+  width: 34px; height: 34px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--blue) 0%, var(--emerald) 100%);
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 3px 12px rgba(43,127,255,0.4);
+}
+.sidebar-logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+.sidebar-logo-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px; font-weight: 800; color: var(--text-100);
+}
+.sidebar-logo-sub {
+  font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-500); margin-top: 1px;
+}
+.sidebar-nav { flex: 1; padding: 16px 12px; overflow-y: auto; }
+.nav-section-label {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-500);
+  padding: 6px 8px 8px; margin-top: 8px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 9px;
+  font-size: 13px; font-weight: 600; color: var(--text-300);
+  cursor: pointer; transition: all 0.18s;
+  margin-bottom: 2px; border: 1px solid transparent;
+}
+.nav-item:hover { background: rgba(255,255,255,0.06); color: var(--text-100); }
+.nav-item.active {
+  background: var(--blue-bg);
+  border-color: var(--blue-bdr);
+  color: var(--blue-light);
+}
+.nav-item .nav-icon { font-size: 15px; flex-shrink: 0; }
+.sidebar-footer {
+  padding: 14px 16px;
+  border-top: 1px solid var(--card-border);
+}
+.sidebar-version {
+  font-size: 10px; color: var(--text-500);
+  font-weight: 600; letter-spacing: 0.06em;
+}
+
+/* ─── Top Nav Bar ─────────────────────────── */
+.topnav {
+  position: fixed; top: 0; left: var(--sidebar-w); right: 0;
+  height: 58px; z-index: 90;
+  background: rgba(5,13,31,0.92);
+  border-bottom: 1px solid var(--card-border);
+  backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px;
+}
+.topnav-left { display: flex; align-items: center; gap: 8px; }
+.topnav-breadcrumb {
+  font-size: 13px; font-weight: 600; color: var(--text-300);
+  display: flex; align-items: center; gap: 6px;
+}
+.topnav-breadcrumb span { color: var(--text-500); }
+.topnav-right { display: flex; align-items: center; gap: 12px; }
+.topnav-badge {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; color: var(--text-300);
+  letter-spacing: 0.07em; text-transform: uppercase;
+  background: var(--card-bg2); border: 1px solid var(--card-border);
+  padding: 6px 14px; border-radius: 100px;
+}
+.live-dot {
+  width: 7px; height: 7px;
+  background: var(--emerald); border-radius: 50%;
+  box-shadow: 0 0 8px var(--emerald);
+  animation: blink 2s infinite;
+}
+@keyframes blink {
+  0%,100% { opacity:1; box-shadow: 0 0 8px var(--emerald); }
+  50%      { opacity:0.45; box-shadow: none; }
+}
+.mobile-menu-btn {
+  display: none; background: none; border: none;
+  color: var(--text-200); cursor: pointer; padding: 6px;
+  border-radius: 7px;
+}
+.mobile-menu-btn:hover { background: rgba(255,255,255,0.07); }
+
+/* ─── Main Content ────────────────────────── */
+.main-content {
+  margin-left: var(--sidebar-w);
+  margin-top: 58px;
+  padding: 32px 28px 80px;
+  min-height: calc(100vh - 58px);
+  max-width: calc(100vw - var(--sidebar-w));
+}
+
+/* Pages */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ─── Hero ────────────────────────────────── */
+.hero { text-align: center; margin-bottom: 36px; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--blue-bg); border: 1px solid var(--blue-bdr);
+  border-radius: 100px; padding: 6px 18px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--blue-light); margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(26px, 4vw, 48px);
+  font-weight: 800; letter-spacing: -0.025em;
+  line-height: 1.05; color: var(--text-100); margin-bottom: 12px;
+}
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--emerald) 0%, var(--blue-light) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero p { font-size: 14px; line-height: 1.8; color: var(--text-300); max-width: 520px; margin: 0 auto; }
+
+/* ─── Stats Strip ─────────────────────────── */
+.stats-strip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px; background: var(--card-border);
+  border: 1px solid var(--card-border); border-radius: 14px;
+  overflow: hidden; margin-bottom: 24px; box-shadow: var(--shadow-sm);
+}
+.stat-item {
+  background: var(--card-bg); padding: 18px 20px;
+  display: flex; flex-direction: column; gap: 4px; transition: background 0.2s;
+}
+.stat-item:hover { background: var(--card-bg2); }
+.stat-val {
+  font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800;
+  letter-spacing: -0.01em; color: var(--text-100); line-height: 1;
+}
+.stat-lbl {
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--text-400);
+}
+
+/* ─── Panel ───────────────────────────────── */
+.panel {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: 16px; overflow: hidden; margin-bottom: 20px;
+  box-shadow: var(--shadow-md);
+}
+.panel-header {
+  padding: 15px 24px; border-bottom: 1px solid var(--card-border);
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.02);
+  justify-content: space-between;
+}
+.panel-header-left { display: flex; align-items: center; gap: 10px; }
+.panel-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--blue), var(--emerald));
+}
+.panel-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-300);
+}
+.panel-body { padding: 24px; }
+
+/* ─── Form ────────────────────────────────── */
+.form-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px;
+}
+.field { display: flex; flex-direction: column; gap: 7px; }
+label {
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--text-300);
+  display: flex; align-items: center; gap: 4px;
+}
+label .req { color: var(--emerald); font-size: 13px; }
+
+input[type=text], input[type=number], select, textarea {
+  background: rgba(255,255,255,0.055);
+  border: 1.5px solid rgba(255,255,255,0.13);
+  border-radius: 9px; color: var(--text-100);
+  font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500;
+  padding: 11px 13px; outline: none;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  width: 100%; -webkit-appearance: none; appearance: none;
+}
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%237e96b8' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 13px center;
+  padding-right: 36px; cursor: pointer;
+}
+select option { background: #0e1f38; color: #e8edf8; }
+input:hover:not(:focus), select:hover:not(:focus) { border-color: rgba(255,255,255,0.22); }
+input:focus, select:focus, textarea:focus {
+  border-color: var(--blue); background: rgba(43,127,255,0.07);
+  box-shadow: 0 0 0 3px rgba(43,127,255,0.14);
+}
+input::placeholder, textarea::placeholder { color: var(--text-500); }
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+input[type=number] { -moz-appearance: textfield; }
+
+.input-wrap { position: relative; display: flex; align-items: center; }
+.input-prefix {
+  position: absolute; left: 13px; z-index: 1;
+  font-size: 14px; font-weight: 600; color: var(--text-300); pointer-events: none;
+}
+.input-wrap input { padding-left: 26px; }
+
+/* ─── Buttons ─────────────────────────────── */
+.btn {
+  padding: 12px 22px; border-radius: 10px;
+  font-family: 'Inter', sans-serif; font-size: 13.5px; font-weight: 700;
+  cursor: pointer; border: none; transition: all 0.2s;
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; letter-spacing: 0.01em; line-height: 1;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue-light) 0%, var(--blue-dark) 100%);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(43,127,255,0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 28px rgba(43,127,255,0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.btn-primary:active { transform: translateY(0); }
+.btn-secondary {
+  background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.14);
+  color: var(--text-200);
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.12); color: var(--text-100); }
+.btn-emerald {
+  background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(16,201,143,0.3);
+}
+.btn-emerald:hover { transform: translateY(-1px); box-shadow: 0 7px 24px rgba(16,201,143,0.45); }
+.btn-danger {
+  background: rgba(232,50,62,0.12); border: 1px solid var(--risk-crit-bdr);
+  color: var(--risk-crit);
+}
+.btn-danger:hover { background: rgba(232,50,62,0.22); }
+.btn-sm { padding: 7px 14px; font-size: 12px; border-radius: 7px; }
+.actions { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+
+/* ─── Result ──────────────────────────────── */
+#result-panel {
+  display: none; opacity: 0; transform: translateY(20px);
+  transition: opacity 0.4s cubic-bezier(0.23,1,0.32,1), transform 0.4s cubic-bezier(0.23,1,0.32,1);
+}
+#result-panel.show { display: block; opacity: 1; transform: translateY(0); }
+
+.premium-hero {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  flex-wrap: wrap; gap: 20px; padding: 28px 24px;
+  border-bottom: 1px solid var(--card-border);
+  background: linear-gradient(135deg, rgba(43,127,255,0.09) 0%, rgba(16,201,143,0.07) 100%);
+  position: relative; overflow: hidden;
+}
+.premium-hero::after {
+  content: ''; position: absolute; top: 0; right: 0;
+  width: 280px; height: 100%;
+  background: radial-gradient(ellipse at right center, rgba(16,201,143,0.09) 0%, transparent 70%);
+  pointer-events: none;
+}
+.premium-eyebrow {
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-400); margin-bottom: 8px;
+}
+.premium-num {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(36px, 6vw, 60px); font-weight: 800;
+  letter-spacing: -0.03em; line-height: 1; color: var(--text-100); margin-bottom: 8px;
+}
+.premium-sub { font-size: 13px; color: var(--text-300); }
+.premium-sub strong { color: var(--emerald); font-weight: 700; }
+.risk-badge { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.risk-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: 100px;
+  font-size: 13px; font-weight: 700; border: 1.5px solid currentColor;
+}
+.risk-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: blink 1.8s infinite; }
+.risk-low      { color: var(--risk-low);  background: var(--risk-low-bg);  border-color: var(--risk-low-bdr); }
+.risk-moderate { color: var(--risk-mod);  background: var(--risk-mod-bg);  border-color: var(--risk-mod-bdr); }
+.risk-high     { color: var(--risk-high); background: var(--risk-high-bg); border-color: var(--risk-high-bdr); }
+.risk-critical { color: var(--risk-crit); background: var(--risk-crit-bg); border-color: var(--risk-crit-bdr); }
+.risk-score-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-400); text-align: right; }
+
+.meter-section { padding: 18px 24px; border-bottom: 1px solid var(--card-border); background: rgba(255,255,255,0.015); }
+.meter-labels { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.meter-labels span { font-size: 9.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.meter-track { height: 9px; background: rgba(255,255,255,0.08); border-radius: 100px; overflow: hidden; position: relative; }
+.meter-segments { position: absolute; inset: 0; display: flex; }
+.seg { flex: 1; border-right: 2px solid var(--navy-950); }
+.seg:last-child { border-right: none; }
+.meter-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 100px; transition: width 1.2s cubic-bezier(0.23,1,0.32,1); width: 0%; }
+
+.profile-row { padding: 14px 24px; border-bottom: 1px solid var(--card-border); display: flex; flex-wrap: wrap; gap: 7px; background: rgba(255,255,255,0.012); }
+.ptag { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; padding: 4px 10px; font-size: 11.5px; color: var(--text-300); }
+.ptag b { color: var(--text-100); font-weight: 600; }
+
+.table-wrap { padding: 20px 24px; overflow-x: auto; }
+.breakdown-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.breakdown-title { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-400); }
+table { width: 100%; border-collapse: collapse; min-width: 480px; }
+th { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-400); text-align: left; padding: 9px 12px; border-bottom: 1.5px solid var(--card-border); background: rgba(255,255,255,0.02); }
+th:last-child { text-align: right; }
+td { padding: 12px 12px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.045); vertical-align: middle; color: var(--text-200); }
+td:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+tr.row-base td { color: var(--text-300); }
+tr.row-highlight td:first-child { color: var(--text-100); }
+tr:hover:not(.row-total) td { background: rgba(255,255,255,0.025); }
+.factor-icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 6px; font-size: 12px; margin-right: 8px; background: rgba(255,255,255,0.06); vertical-align: middle; }
+.chip { display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 5px; margin-left: 7px; vertical-align: middle; }
+.chip-pos  { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-bdr); }
+.chip-zero { background: rgba(255,255,255,0.05); color: var(--text-400); border: 1px solid rgba(255,255,255,0.09); }
+.zero { color: var(--text-400); } .pos { color: #4cd98f; font-weight: 700; }
+tr.row-total { background: linear-gradient(135deg, rgba(43,127,255,0.1) 0%, rgba(16,201,143,0.08) 100%); border-top: 1.5px solid rgba(43,127,255,0.22); }
+tr.row-total td { padding-top: 16px; padding-bottom: 16px; font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; border-bottom: none; color: var(--text-100); }
+tr.row-total td:first-child { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-300); }
+
+/* Error */
+@keyframes shake { 0%,100%{transform:translateX(0)} 15%{transform:translateX(-7px)} 30%{transform:translateX(7px)} 45%{transform:translateX(-5px)} 60%{transform:translateX(5px)} 75%{transform:translateX(-3px)} }
+.shake { animation: shake 0.4s ease; }
+.field-error input, .field-error select { border-color: var(--risk-crit) !important; background: var(--risk-crit-bg) !important; box-shadow: 0 0 0 3px rgba(232,50,62,0.12) !important; }
+
+/* ════════════════════════════════════════════
+   NEW ENTERPRISE SECTIONS
+════════════════════════════════════════════ */
+
+/* ─── Section Header ──────────────────────── */
+.section-header { margin-bottom: 20px; }
+.section-title {
+  font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800;
+  color: var(--text-100); letter-spacing: -0.01em; margin-bottom: 4px;
+}
+.section-sub { font-size: 13px; color: var(--text-400); }
+
+/* ─── Toggle Switch ───────────────────────── */
+.toggle-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 20px;
+  background: var(--blue-bg); border: 1px solid var(--blue-bdr);
+  border-radius: 12px; margin-bottom: 20px;
+}
+.toggle-label { font-size: 13.5px; font-weight: 600; color: var(--text-200); flex: 1; }
+.toggle-label small { display: block; font-size: 11px; font-weight: 400; color: var(--text-400); margin-top: 2px; }
+.toggle-switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.toggle-slider {
+  position: absolute; cursor: pointer; inset: 0;
+  background: rgba(255,255,255,0.1); border-radius: 100px;
+  transition: all 0.25s;
+  border: 1.5px solid rgba(255,255,255,0.15);
+}
+.toggle-slider::before {
+  content: ''; position: absolute;
+  width: 18px; height: 18px; border-radius: 50%;
+  left: 3px; top: 50%; transform: translateY(-50%);
+  background: var(--text-400); transition: all 0.25s;
+}
+.toggle-switch input:checked + .toggle-slider { background: var(--blue); border-color: var(--blue); }
+.toggle-switch input:checked + .toggle-slider::before { left: calc(100% - 21px); background: #fff; }
+
+/* ─── Saved Quotes Table ──────────────────── */
+.quotes-table-wrap { overflow-x: auto; }
+.quotes-empty {
+  text-align: center; padding: 40px 20px;
+  color: var(--text-400); font-size: 13px;
+}
+.quotes-empty .eq-icon { font-size: 36px; margin-bottom: 10px; }
+.quotes-empty p { color: var(--text-400); }
+.q-table { width: 100%; border-collapse: collapse; min-width: 700px; }
+.q-table th { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-400); padding: 9px 12px; border-bottom: 1.5px solid var(--card-border); text-align: left; background: rgba(255,255,255,0.02); }
+.q-table td { padding: 11px 12px; font-size: 12.5px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text-200); vertical-align: middle; }
+.q-table tr:hover td { background: rgba(255,255,255,0.03); }
+.q-actions { display: flex; gap: 6px; }
+
+/* ─── Risk Chart ──────────────────────────── */
+.chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.chart-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: 14px; padding: 20px; box-shadow: var(--shadow-sm);
+}
+.chart-card-title { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-400); margin-bottom: 16px; }
+canvas { display: block; max-width: 100%; }
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.bar-label { font-size: 12px; color: var(--text-300); width: 90px; flex-shrink: 0; }
+.bar-track { flex: 1; height: 10px; background: rgba(255,255,255,0.07); border-radius: 100px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 100px; transition: width 0.8s cubic-bezier(0.23,1,0.32,1); }
+.bar-pct { font-size: 11.5px; font-weight: 700; color: var(--text-200); width: 38px; text-align: right; }
+
+/* ─── Explanation Box ─────────────────────── */
+.explanation-box {
+  background: linear-gradient(135deg, rgba(43,127,255,0.07) 0%, rgba(16,201,143,0.05) 100%);
+  border: 1px solid var(--blue-bdr); border-radius: 12px; padding: 18px 20px;
+  margin-top: 0;
+}
+.explanation-box .exp-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.explanation-box .exp-icon { font-size: 16px; }
+.explanation-box .exp-title { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-light); }
+.explanation-text { font-size: 14px; line-height: 1.7; color: var(--text-200); }
+.exp-factors { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.exp-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600;
+}
+.exp-tag-risk { background: var(--risk-crit-bg); color: var(--risk-crit); border: 1px solid var(--risk-crit-bdr); }
+.exp-tag-ok   { background: var(--risk-low-bg);  color: var(--risk-low);  border: 1px solid var(--risk-low-bdr); }
+.exp-tag-mod  { background: var(--risk-mod-bg);  color: var(--risk-mod);  border: 1px solid var(--risk-mod-bdr); }
+
+/* ─── Scenario Simulator ──────────────────── */
+.scenario-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.scenario-card {
+  background: var(--card-bg2); border: 1px solid var(--card-border);
+  border-radius: 12px; padding: 16px;
+  cursor: pointer; transition: all 0.2s;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.scenario-card:hover { border-color: var(--blue-bdr); background: var(--blue-bg); transform: translateY(-1px); }
+.scenario-card.selected { border-color: var(--emerald-bdr); background: var(--emerald-bg); }
+.sc-title { font-size: 13px; font-weight: 700; color: var(--text-100); }
+.sc-desc  { font-size: 11.5px; color: var(--text-400); }
+.sc-saving { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: var(--emerald); }
+.sc-saving.negative { color: var(--risk-crit); }
+.sc-saving-label { font-size: 10px; color: var(--text-400); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* ─── Corporate Group Mode ────────────────── */
+.corp-employee-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+.corp-emp-row {
+  background: var(--card-bg2); border: 1px solid var(--card-border);
+  border-radius: 10px; padding: 14px 16px;
+  display: grid; grid-template-columns: auto 1fr 1fr 1fr 1fr auto;
+  gap: 10px; align-items: center;
+}
+.corp-emp-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--blue-bg); border: 1px solid var(--blue-bdr);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: var(--blue-light); flex-shrink: 0;
+}
+.corp-emp-row input, .corp-emp-row select { font-size: 13px; padding: 8px 10px; }
+.corp-summary {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px; background: var(--card-border);
+  border: 1px solid var(--card-border); border-radius: 12px;
+  overflow: hidden; margin-top: 16px;
+}
+.corp-stat {
+  background: var(--card-bg2); padding: 16px 18px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.corp-stat-val { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: var(--text-100); }
+.corp-stat-lbl { font-size: 10.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-400); }
+.corp-rating {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 700;
+  border: 1.5px solid currentColor; margin-top: 6px;
+}
+
+/* ─── Admin Dashboard ─────────────────────── */
+.admin-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.kpi-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: 14px; padding: 20px 18px; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.kpi-icon { font-size: 22px; margin-bottom: 4px; }
+.kpi-val { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--text-100); line-height: 1; }
+.kpi-label { font-size: 10.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-400); }
+.kpi-delta { font-size: 11px; font-weight: 600; color: var(--emerald); }
+.admin-chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.admin-list { list-style: none; }
+.admin-list li {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 13px; color: var(--text-200);
+}
+.admin-list li:last-child { border-bottom: none; }
+.admin-list li span { font-weight: 700; color: var(--text-100); }
+
+/* ─── Disclaimer ──────────────────────────── */
+.disclaimer-full {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: 14px; padding: 24px; box-shadow: var(--shadow-sm);
+  margin-top: 24px;
+}
+.disclaimer-title {
+  font-size: 13px; font-weight: 700; color: var(--text-200);
+  margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+}
+.disclaimer-text { font-size: 12.5px; color: var(--text-300); line-height: 1.8; }
+.disclaimer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.dis-item { background: rgba(255,255,255,0.03); border: 1px solid var(--card-border); border-radius: 10px; padding: 14px 16px; }
+.dis-item-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-400); margin-bottom: 6px; }
+.dis-item-text { font-size: 12px; color: var(--text-300); line-height: 1.6; }
+
+.footer { text-align: center; margin-top: 32px; font-size: 11px; color: var(--text-500); letter-spacing: 0.04em; }
+
+/* ─── Misc ────────────────────────────────── */
+.badge-sm {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 5px; font-size: 10.5px; font-weight: 700;
+}
+.badge-low  { background: var(--risk-low-bg); color: var(--risk-low); }
+.badge-mod  { background: var(--risk-mod-bg); color: var(--risk-mod); }
+.badge-high { background: var(--risk-high-bg); color: var(--risk-high); }
+.badge-crit { background: var(--risk-crit-bg); color: var(--risk-crit); }
+
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+  background: var(--card-bg2); border: 1px solid var(--emerald-bdr);
+  color: var(--text-100); padding: 12px 20px; border-radius: 10px;
+  font-size: 13px; font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(20px); opacity: 0;
+  transition: all 0.3s;
+  display: flex; align-items: center; gap: 8px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ─── Mobile ──────────────────────────────── */
+@media (max-width: 768px) {
+  :root { --sidebar-w: 0px; }
+  .sidebar { transform: translateX(-220px); width: 220px; }
+  .sidebar.open { transform: translateX(0); width: 220px; }
+  .topnav { left: 0; }
+  .main-content { margin-left: 0; max-width: 100vw; padding: 20px 16px 60px; }
+  .mobile-menu-btn { display: flex; }
+  .admin-chart-row { grid-template-columns: 1fr; }
+  .chart-grid { grid-template-columns: 1fr; }
+  .disclaimer-grid { grid-template-columns: 1fr; }
+  .corp-emp-row { grid-template-columns: auto 1fr 1fr; }
+  .corp-emp-row .field:nth-child(n+5) { display: none; }
+}
+@media (max-width: 500px) {
+  .scenario-grid { grid-template-columns: 1fr 1fr; }
+  .admin-kpi-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="bg-mesh"></div>
+<div class="bg-grid"></div>
+
+<div id="toast" class="toast"></div>
+
+<div class="app-shell">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">🏥</div>
+      <div class="sidebar-logo-text">
+        <div class="sidebar-logo-name">PhilHealth Shield</div>
+        <div class="sidebar-logo-sub">Enterprise 2026</div>
+      </div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section-label">Underwriting</div>
+      <div class="nav-item active" onclick="navTo('page-quote')">
+        <span class="nav-icon">📋</span> Quote Calculator
+      </div>
+      <div class="nav-item" onclick="navTo('page-saved')">
+        <span class="nav-icon">💾</span> Saved Quotes
+      </div>
+      <div class="nav-item" onclick="navTo('page-corporate')">
+        <span class="nav-icon">🏢</span> Corporate Mode
+      </div>
+      <div class="nav-section-label">Analytics</div>
+      <div class="nav-item" onclick="navTo('page-dashboard')">
+        <span class="nav-icon">📊</span> Risk Dashboard
+      </div>
+      <div class="nav-item" onclick="navTo('page-scenario')">
+        <span class="nav-icon">🔮</span> Scenario Simulator
+      </div>
+      <div class="nav-item" onclick="navTo('page-admin')">
+        <span class="nav-icon">🖥️</span> Broker Admin
+      </div>
+      <div class="nav-section-label">Compliance</div>
+      <div class="nav-item" onclick="navTo('page-compliance')">
+        <span class="nav-icon">⚖️</span> Disclosures
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="sidebar-version">v3.0 · 2026 Projection Model · PH</div>
+    </div>
+  </nav>
+
+  <!-- ═══ TOP NAV ═══ -->
+  <header class="topnav">
+    <div class="topnav-left">
+      <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="topnav-breadcrumb" id="breadcrumb">
+        <span>Platform</span> › Quote Calculator
+      </div>
+    </div>
+    <div class="topnav-right">
+      <div class="topnav-badge"><div class="live-dot"></div> 2026 Model Active</div>
+    </div>
+  </header>
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <main class="main-content">
+
+    <!-- ════════════════════════════════
+         PAGE 1: QUOTE CALCULATOR
+    ════════════════════════════════ -->
+    <div class="page active" id="page-quote">
+      <div class="hero">
+        <div class="hero-eyebrow">📊 Actuarial-Grade Estimation</div>
+        <h1>PH HEALTH INSURANCE <em>COST PREDICTOR</em></h1>
+        <p>Calculate your estimated 2026 health insurance premium using Philippine actuarial benchmarks. HMO and private health plan projections.</p>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-item"><div class="stat-val" style="color:var(--emerald)">₱18K</div><div class="stat-lbl">2026 Base Rate</div></div>
+        <div class="stat-item"><div class="stat-val">10</div><div class="stat-lbl">Risk Factors</div></div>
+        <div class="stat-item"><div class="stat-val">4</div><div class="stat-lbl">Risk Levels</div></div>
+        <div class="stat-item"><div class="stat-val" style="color:var(--blue-light)">PH</div><div class="stat-lbl">Region Coverage</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-header-left"><div class="panel-dot"></div><div class="panel-title">Applicant Information</div></div>
+        </div>
+        <div class="panel-body">
+          <div class="form-grid">
+            <div class="field" id="f-id"><label>Policy Reference ID</label><input type="text" id="inp-id" placeholder="e.g. PHI-2026-00001"></div>
+            <div class="field" id="f-age"><label>Age <span class="req">*</span></label><input type="number" id="inp-age" placeholder="e.g. 35" min="18" max="100"></div>
+            <div class="field" id="f-gender"><label>Gender <span class="req">*</span></label><select id="inp-gender"><option value="">Select gender</option><option>Male</option><option>Female</option></select></div>
+            <div class="field" id="f-bmi"><label>BMI <span class="req">*</span></label><input type="number" id="inp-bmi" placeholder="e.g. 23.5" step="0.1" min="10" max="70"></div>
+            <div class="field" id="f-bp"><label>Blood Pressure <span class="req">*</span></label><select id="inp-bp"><option value="">Select status</option><option>Normal</option><option>Elevated</option><option>Hypertension Stage 1</option><option>Hypertension Stage 2</option></select></div>
+            <div class="field" id="f-diab"><label>Diabetic <span class="req">*</span></label><select id="inp-diab"><option value="">Select status</option><option>Yes</option><option>No</option></select></div>
+            <div class="field" id="f-children"><label>Children (Dependents)</label><input type="number" id="inp-children" placeholder="0" min="0" max="20" value="0"></div>
+            <div class="field" id="f-smoker"><label>Smoker <span class="req">*</span></label><select id="inp-smoker"><option value="">Select status</option><option>Yes</option><option>No</option></select></div>
+            <div class="field" id="f-region"><label>Region in Philippines <span class="req">*</span></label><select id="inp-region"><option value="">Select region</option><option value="NCR">NCR – Metro Manila</option><option value="Luzon">Luzon (Outside NCR)</option><option value="Visayas">Visayas</option><option value="Mindanao">Mindanao</option></select></div>
+            <div class="field" id="f-claims"><label>Total Past Claims (PHP) <span class="req">*</span></label><div class="input-wrap"><span class="input-prefix">₱</span><input type="number" id="inp-claims" placeholder="e.g. 75,000" min="0"></div></div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" onclick="runCalculation()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+              Calculate 2026 Premium
+            </button>
+            <button class="btn btn-secondary" onclick="resetAll()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              Reset
+            </button>
+            <button class="btn btn-emerald" id="btn-save-quote" onclick="saveCurrentQuote()" style="display:none">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Save Quote
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULT PANEL (original preserved) -->
+      <div class="panel" id="result-panel">
+        <div class="premium-hero">
+          <div class="premium-left">
+            <div class="premium-eyebrow">Estimated Annual Premium — 2026 Projection</div>
+            <div class="premium-num" id="res-premium">₱0</div>
+            <div class="premium-sub"><strong id="res-monthly">₱0</strong> per month &nbsp;·&nbsp; Policy ID: <span id="res-id" style="color:var(--text-300)">—</span></div>
+          </div>
+          <div class="risk-badge">
+            <div class="risk-pill" id="res-risk"><span class="dot"></span><span id="res-risk-text">—</span></div>
+            <div class="risk-score-label" id="res-risk-sub">Risk Classification</div>
+          </div>
+        </div>
+        <div class="meter-section">
+          <div class="meter-labels">
+            <span style="color:var(--risk-low)">LOW</span>
+            <span style="color:var(--risk-mod)">MODERATE</span>
+            <span style="color:var(--risk-high)">HIGH</span>
+            <span style="color:var(--risk-crit)">CRITICAL</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-segments">
+              <div class="seg" style="background:rgba(16,201,143,0.18)"></div>
+              <div class="seg" style="background:rgba(245,166,35,0.18)"></div>
+              <div class="seg" style="background:rgba(242,101,34,0.18)"></div>
+              <div class="seg" style="background:rgba(232,50,62,0.18)"></div>
+            </div>
+            <div class="meter-fill" id="res-meter"></div>
+          </div>
+        </div>
+        <div class="profile-row" id="res-profile"></div>
+        <div class="table-wrap">
+          <div class="breakdown-header"><div class="breakdown-title">📋 Premium Factor Breakdown</div></div>
+          <table><thead><tr><th>Risk Factor</th><th>Profile Detail</th><th>Adjustment</th></tr></thead><tbody id="res-table"></tbody></table>
+        </div>
+
+        <!-- UNDERWRITING EXPLANATION ENGINE -->
+        <div style="padding:0 24px 20px">
+          <div class="explanation-box" id="exp-box">
+            <div class="exp-header"><span class="exp-icon">🧠</span><span class="exp-title">Underwriting Explanation</span></div>
+            <div class="explanation-text" id="exp-text"></div>
+            <div class="exp-factors" id="exp-factors"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         PAGE 2: SAVED QUOTES
+    ════════════════════════════════ -->
+    <div class="page" id="page-saved">
+      <div class="section-header">
+        <div class="section-title">💾 Saved Quotes</div>
+        <div class="section-sub">Multi-Quote Management System — All quotes stored locally on this device.</div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-header-left"><div class="panel-dot"></div><div class="panel-title">Quote Repository</div></div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span id="quote-count-badge" style="font-size:11px;color:var(--text-400);font-weight:600">0 quotes saved</span>
+            <button class="btn btn-danger btn-sm" onclick="clearAllQuotes()">Clear All</button>
+          </div>
+        </div>
+        <div class="panel-body" style="padding:0">
+          <div class="quotes-table-wrap" id="quotes-container">
+            <div class="quotes-empty"><div class="eq-icon">📂</div><p>No saved quotes yet. Calculate a premium and click "Save Quote" to store it here.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         PAGE 3: CORPORATE MODE
+    ════════════════════════════════ -->
+    <div class="page" id="page-corporate">
+      <div class="section-header">
+        <div class="section-title">🏢 Corporate Group Insurance</div>
+        <div class="section-sub">Calculate group premiums for corporate health insurance portfolios.</div>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-label">
+          Corporate Group Insurance Mode
+          <small>Enable to add multiple employees and calculate group exposure</small>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="corp-toggle" onchange="toggleCorpMode()">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div id="corp-disabled" class="panel">
+        <div class="panel-body" style="text-align:center;padding:40px;color:var(--text-400)">
+          <div style="font-size:36px;margin-bottom:12px">🏢</div>
+          <p style="font-size:14px">Enable Corporate Group Insurance Mode above to access group underwriting features.</p>
+        </div>
+      </div>
+
+      <div id="corp-enabled" style="display:none">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-header-left"><div class="panel-dot"></div><div class="panel-title">Employee Profiles</div></div>
+            <button class="btn btn-primary btn-sm" onclick="addEmployee()">+ Add Employee</button>
+          </div>
+          <div class="panel-body">
+            <div class="corp-employee-list" id="corp-emp-list">
+              <!-- populated by JS -->
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" onclick="calcGroupPremium()">Calculate Group Premium</button>
+              <button class="btn btn-secondary" onclick="addEmployee()">+ Add Row</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" id="corp-result" style="display:none">
+          <div class="panel-header"><div class="panel-header-left"><div class="panel-dot"></div><div class="panel-title">Group Underwriting Summary</div></div></div>
+          <div class="panel-body">
+            <div class="corp-summary" id="corp-summary"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         PAGE 4: RISK DASHBOARD
+    ════════════════════════════════ -->
+    <div class="page" id="page-dashboard">
+      <div class="section-header">
+        <div class="section-title">📊 Actuarial Risk Dashboard</div>
+        <div class="section-sub">Risk breakdown analytics from the most recently calculated quote.</div>
+      </div>
+      <div id="dash-empty" class="panel">
+        <div class="panel-body" style="text-align:center;padding:40px;color:var(--text-400)">
+          <div style="font-size:36px;margin-bottom:12px">📊</div>
+          <p>Calculate a quote first to see risk analytics.</p>
+          <button class="btn btn-primary btn-sm" style="margin-top:14px" onclick="navTo('page-quote')">Go to Calculator</button>
+        </div>
+      </div>
+      <div id="dash-content" style="display:none">
+        <div class="chart-grid">
+          <div class="chart-card">
+            <div class="chart-card-title">Risk Factor Contribution (%)</div>
+            <div id="bar-chart"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-title">Premium Distribution</div>
+            <canvas id="donut-canvas" width="220" height="220" style="margin:0 auto"></canvas>
+            <div id="donut-legend" style="margin-top:14px"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><div class="panel-header-left"><div class="panel-dot"></div><div class="panel-title">Factor Contribution Table</div></div></div>
+          <div class="panel-body" style="padding:0">
+            <div class="table-wrap"><table><thead><tr><th>Factor</th><th>Amount (₱)</th><th>% of Total</th><th>Impact</th></tr></thead><tbody id="dash-table"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         PAGE 5: SCENARIO SIMULATOR
+    ════════════════════════════════ -->
+    <div class="page" id="page-scenario">
+      <div class="section-header">
+        <div class="section-title">🔮 What-If Scenario Simulator</div>
+        <div class="section-sub">Simulate changes to your profile and see the premium impact instantly.</div>
+      </div>
+      <div id="scenario-empty" class="panel">
+        <div class="panel-body" style="text-align:center;padding:40px;color:var(--text-400)">
+          <div style="font-size:36px;margin-bottom:12px">🔮</div>
+          <p>Calculate a quote first to enable scenario simulation.</p>
+          <button class="btn btn-primary btn-sm" style="margin-top:14px" onclick="navTo('page-quote')">Go to Calculator</button>
+        </div>
+      </div>
+      <div id="scenario-content" style="display:none">
+        <div class="panel" style="margin-bottom:20px">
+          <div class="panel-header"><div class="panel-header-left"><div class="panel-dot"></div><div class="panel-title">Current Baseline</div></div></div>
+          <div class="panel-body">
+            <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+              <div>
+                <div style="font-size:10.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-400);margin-bottom:4px">Baseline Premium</div>
+                <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--text-100)" id="sc-baseline">—</div>
+              </div>
+              <div style="color:var(--text-500);font-size:20px">→</div>
+              <div style="font-size:13px;color:var(--text-300)">Select a scenario below to compare savings.</div>
+            </div>
+          </div>
+        </div>
+        <div class="scenario-grid" id="scenario-grid"></div>
+        <div class="panel" id="sc-comparison" style="display:none">
+          <div class="panel-header"><div class="panel-header-left"><div class="panel-dot"></div><div class="panel-title">Savings Comparison</div></div></div>
+          <div class="panel-body" id="sc-comparison-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         PAGE 6: BROKER ADMIN
+    ════════════════════════════════ -->
+    <div class="page" id="page-admin">
+      <div class="section-header">
+        <div class="section-title">🖥️ Broker Admin Dashboard</div>
+        <div class="section-sub">Session analytics and portfolio overview for underwriting brokers.</div>
+      </div>
+      <div class="admin-kpi-grid" id="admin-kpis"></div>
+      <div class="admin-chart-row">
+        <div class="chart-card">
+          <div class="chart-card-title">Risk Distribution (Saved Quotes)</div>
+          <div id="admin-risk-bars"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-title">Recent Quote Activity</div>
+          <ul class="admin-list" id="admin-recent"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         PAGE 7: COMPLIANCE
+    ════════════════════════════════ -->
+    <div class="page" id="page-compliance">
+      <div class="section-header">
+        <div class="section-title">⚖️ Compliance & Disclosures</div>
+        <div class="section-sub">Philippine Insurance Commission 2026 regulatory compliance disclosures.</div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-header-left"><div class="panel-dot"></div><div class="panel-title">Regulatory Disclosure</div></div></div>
+        <div class="panel-body">
+          <div class="disclaimer-full">
+            <div class="disclaimer-title">⚠️ Simulation Tool — Not Official Underwriting</div>
+            <div class="disclaimer-text">
+              This is a simulation tool and not an official insurance underwriting decision. All premium estimates generated by this platform are indicative projections based on actuarial benchmarks projected for the 2026 Philippine health insurance market. Results do not constitute a binding insurance contract, official policy quotation, or underwriting approval from any licensed insurer.
+            </div>
+            <div class="disclaimer-grid">
+              <div class="dis-item">
+                <div class="dis-item-title">📋 PIC Compliance</div>
+                <div class="dis-item-text">This tool is not registered with the Insurance Commission of the Philippines (PIC). All official insurance products must be licensed under Republic Act No. 10607 (Amended Insurance Code).</div>
+              </div>
+              <div class="dis-item">
+                <div class="dis-item-title">🏥 PhilHealth Independence</div>
+                <div class="dis-item-text">This platform is not affiliated with, endorsed by, or connected to the Philippine Health Insurance Corporation (PhilHealth) or any government agency.</div>
+              </div>
+              <div class="dis-item">
+                <div class="dis-item-title">💼 Professional Advice</div>
+                <div class="dis-item-text">Consult a licensed insurance broker, actuary, or PhilHealth-accredited HMO provider for official quotations and coverage decisions.</div>
+              </div>
+              <div class="dis-item">
+                <div class="dis-item-title">🔒 Data & Privacy</div>
+                <div class="dis-item-text">All data entered is processed locally in your browser. No information is transmitted to external servers. Saved quotes are stored only in your browser's localStorage.</div>
+              </div>
+              <div class="dis-item">
+                <div class="dis-item-title">📊 Actuarial Basis</div>
+                <div class="dis-item-text">Pricing modifiers are based on 2026 projected Philippine health insurance benchmarks and standard actuarial risk-factor weighting used in regional HMO pricing.</div>
+              </div>
+              <div class="dis-item">
+                <div class="dis-item-title">⏰ Projection Validity</div>
+                <div class="dis-item-text">2026 projections are estimates based on industry trend analysis. Actual premiums from licensed insurers may differ significantly based on underwriting guidelines, rider selections, and market conditions.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer">© 2026 PhilHealth Shield Enterprise Estimator · Simulation Tool Only · Not affiliated with PhilHealth or any government agency · All figures in PHP</div>
+    </div>
+
+  </main><!-- /main-content -->
+</div><!-- /app-shell -->
+
+<script>
+/* ════════════════════════════════════════════
+   CORE UTILITIES
+════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const currency = n => '₱' + n.toLocaleString('en-PH');
+
+function adjCell(n) {
+  if (n === 0) return `<span class="zero">+₱0</span>`;
+  return `<span class="pos">+${currency(n)}</span>`;
+}
+
+function showToast(msg, type='success') {
+  const t = $('toast');
+  t.innerHTML = (type==='success'?'✅':'❌') + ' ' + msg;
+  t.className = 'toast show';
+  setTimeout(() => t.className = 'toast', 2800);
+}
+
+/* ════════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════════ */
+const pageNames = {
+  'page-quote':'Quote Calculator','page-saved':'Saved Quotes',
+  'page-corporate':'Corporate Mode','page-dashboard':'Risk Dashboard',
+  'page-scenario':'Scenario Simulator','page-admin':'Broker Admin',
+  'page-compliance':'Disclosures'
+};
+
+function navTo(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  $(pageId).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes(pageId)) n.classList.add('active');
+  });
+  $('breadcrumb').innerHTML = `<span>Platform</span> › ${pageNames[pageId]||pageId}`;
+  if (pageId==='page-saved') renderSavedQuotes();
+  if (pageId==='page-admin') renderAdminDash();
+  window.scrollTo(0,0);
+  if (window.innerWidth<=768) $('sidebar').classList.remove('open');
+}
+
+function toggleSidebar() {
+  $('sidebar').classList.toggle('open');
+}
+
+/* ════════════════════════════════════════════
+   CALCULATION ENGINE (original preserved)
+════════════════════════════════════════════ */
+let lastCalc = null;
+
+function calcPremium(age, bmi, bp, diabetic, children, smoker, region, claims) {
+  const BASE = 18000;
+  const rows = [];
+  let ageAdj=0, ageBracket='';
+  if (age<=25){ageAdj=0;ageBracket='18–25';}
+  else if(age<=35){ageAdj=3000;ageBracket='26–35';}
+  else if(age<=45){ageAdj=7000;ageBracket='36–45';}
+  else if(age<=55){ageAdj=12000;ageBracket='46–55';}
+  else{ageAdj=20000;ageBracket='56–65+';}
+  rows.push({icon:'🎂',factor:'Age',detail:`${age} yrs · Bracket ${ageBracket}`,amount:ageAdj});
+
+  let bmiAdj=0, bmiLabel='';
+  if(bmi<18.5){bmiAdj=0;bmiLabel='Underweight';}
+  else if(bmi<25){bmiAdj=0;bmiLabel='Normal Weight';}
+  else if(bmi<30){bmiAdj=4000;bmiLabel='Overweight';}
+  else{bmiAdj=9000;bmiLabel='Obese Class';}
+  rows.push({icon:'⚖️',factor:'BMI',detail:`${bmi.toFixed(1)} — ${bmiLabel}`,amount:bmiAdj});
+
+  const bpMap={'Normal':0,'Elevated':3000,'Hypertension Stage 1':7000,'Hypertension Stage 2':12000};
+  rows.push({icon:'❤️',factor:'Blood Pressure',detail:bp,amount:bpMap[bp]||0});
+  rows.push({icon:'💉',factor:'Diabetic Status',detail:diabetic==='Yes'?'Diabetic — High Risk Chronic':'Non-Diabetic',amount:diabetic==='Yes'?15000:0});
+  rows.push({icon:'🚬',factor:'Smoking Status',detail:smoker==='Yes'?'Active Smoker':'Non-Smoker',amount:smoker==='Yes'?18000:0});
+  rows.push({icon:'👨‍👩‍👧',factor:'Dependents',detail:`${children} child${children!==1?'ren':''} × ₱3,000`,amount:children*3000});
+  const regMap={NCR:8000,Luzon:4000,Visayas:3000,Mindanao:2000};
+  const regLabel={NCR:'NCR – Metro Manila',Luzon:'Luzon (Outside NCR)',Visayas:'Visayas',Mindanao:'Mindanao'};
+  rows.push({icon:'📍',factor:'Region',detail:regLabel[region],amount:regMap[region]||0});
+  let claimAdj=0, claimTier='';
+  if(claims<=50000){claimAdj=0;claimTier='₱0–50,000 tier';}
+  else if(claims<=150000){claimAdj=7000;claimTier='₱50,001–150,000 tier';}
+  else{claimAdj=15000;claimTier='₱150,001+ tier';}
+  rows.push({icon:'📑',factor:'Claim History',detail:`${currency(claims)} · ${claimTier}`,amount:claimAdj});
+
+  const totalAdj = rows.reduce((s,r)=>s+r.amount,0);
+  const premium = BASE + totalAdj;
+  return {BASE, rows, premium, totalAdj};
+}
+
+function getRiskInfo(premium) {
+  if(premium<=30000) return {label:'Low Risk',cls:'risk-low',pct:12,color:'linear-gradient(90deg,var(--risk-low),#0ab87a)'};
+  if(premium<=55000) return {label:'Moderate Risk',cls:'risk-moderate',pct:38,color:'linear-gradient(90deg,var(--risk-low),var(--risk-mod))'};
+  if(premium<=85000) return {label:'High Risk',cls:'risk-high',pct:67,color:'linear-gradient(90deg,var(--risk-low),var(--risk-mod),var(--risk-high))'};
+  return {label:'Critical Risk',cls:'risk-critical',pct:94,color:'linear-gradient(90deg,var(--risk-low),var(--risk-mod),var(--risk-high),var(--risk-crit))'};
+}
+
+function animateNumber(el, target, duration) {
+  const start = performance.now();
+  const fn = now => {
+    const p = Math.min((now-start)/duration,1);
+    const ease = 1-Math.pow(1-p,4);
+    el.textContent = '₱'+Math.round(ease*target).toLocaleString('en-PH');
+    if(p<1) requestAnimationFrame(fn);
+  };
+  requestAnimationFrame(fn);
+}
+
+function validate() {
+  const required=[['inp-age','f-age'],['inp-gender','f-gender'],['inp-bmi','f-bmi'],['inp-bp','f-bp'],['inp-diab','f-diab'],['inp-smoker','f-smoker'],['inp-region','f-region']];
+  let ok=true;
+  required.forEach(([id,fid])=>{
+    const el=$(id),fl=$(fid);
+    fl.classList.remove('field-error');
+    if(!el.value||el.value===''){fl.classList.add('field-error');ok=false;}
+  });
+  return ok;
+}
+
+function runCalculation() {
+  if(!validate()){
+    const panel=document.querySelector('.panel');
+    panel.classList.remove('shake');void panel.offsetWidth;panel.classList.add('shake');
+    setTimeout(()=>panel.classList.remove('shake'),500);
+    return;
+  }
+  const id=$('inp-id').value||'—';
+  const age=parseInt($('inp-age').value);
+  const gender=$('inp-gender').value;
+  const bmi=parseFloat($('inp-bmi').value);
+  const bp=$('inp-bp').value;
+  const diabetic=$('inp-diab').value;
+  const children=parseInt($('inp-children').value)||0;
+  const smoker=$('inp-smoker').value;
+  const region=$('inp-region').value;
+  const claims=parseFloat($('inp-claims').value)||0;
+
+  const {BASE,rows,premium} = calcPremium(age,bmi,bp,diabetic,children,smoker,region,claims);
+  const monthly=Math.round(premium/12);
+  const risk=getRiskInfo(premium);
+
+  lastCalc={id,age,gender,bmi,bp,diabetic,children,smoker,region,claims,premium,monthly,rows,BASE};
+
+  $('res-id').textContent=id;
+  animateNumber($('res-premium'),premium,900);
+  $('res-monthly').textContent=currency(monthly);
+  $('res-risk').className='risk-pill '+risk.cls;
+  $('res-risk-text').textContent=risk.label;
+  $('res-risk-sub').textContent=`Annual: ${currency(premium)}`;
+
+  const meter=$('res-meter');
+  meter.style.width='0%';meter.style.background=risk.color;
+  setTimeout(()=>{meter.style.width=risk.pct+'%';},100);
+
+  const ptags=[['ID',id],['Age',age],['Gender',gender],['BMI',bmi.toFixed(1)],['BP',bp],['Diabetic',diabetic],['Smoker',smoker],['Children',children],['Region',region],['Claims',currency(claims)]];
+  $('res-profile').innerHTML=ptags.map(([k,v])=>`<div class="ptag">${k}: <b>${v}</b></div>`).join('');
+
+  let html=`<tr class="row-base"><td><span class="factor-icon">🏦</span>Base Premium</td><td>2026 Philippine Standard Rate</td><td>₱18,000</td></tr>`;
+  // Gender row for full original
+  html+=`<tr><td><span class="factor-icon">👤</span>Gender</td><td>${gender} (standard rate)<span class="chip chip-zero">No charge</span></td><td><span class="zero">+₱0</span></td></tr>`;
+  rows.forEach(r=>{
+    const cls=r.amount>0?' class="row-highlight"':'';
+    const chip=r.amount>0?`<span class="chip chip-pos">+${currency(r.amount)}</span>`:`<span class="chip chip-zero">No charge</span>`;
+    html+=`<tr${cls}><td><span class="factor-icon">${r.icon}</span>${r.factor}</td><td>${r.detail}${chip}</td><td>${adjCell(r.amount)}</td></tr>`;
+  });
+  html+=`<tr class="row-total"><td>TOTAL ESTIMATED ANNUAL PREMIUM</td><td colspan="0"></td><td>${currency(premium)}</td></tr>`;
+  $('res-table').innerHTML=html;
+
+  // Underwriting Explanation Engine
+  generateExplanation(lastCalc, premium, risk.label);
+
+  const rp=$('result-panel');
+  rp.style.display='block';
+  requestAnimationFrame(()=>{
+    rp.classList.add('show');
+    setTimeout(()=>rp.scrollIntoView({behavior:'smooth',block:'start'}),100);
+  });
+
+  $('btn-save-quote').style.display='inline-flex';
+  updateAdminStats(premium, risk.label);
+}
+
+function resetAll() {
+  ['inp-id','inp-age','inp-bmi','inp-claims'].forEach(id=>$(id).value='');
+  ['inp-gender','inp-bp','inp-diab','inp-smoker','inp-region'].forEach(id=>$(id).value='');
+  $('inp-children').value='0';
+  document.querySelectorAll('.field-error').forEach(f=>f.classList.remove('field-error'));
+  const rp=$('result-panel');
+  rp.classList.remove('show');
+  setTimeout(()=>{rp.style.display='none';$('res-meter').style.width='0%';},400);
+  $('btn-save-quote').style.display='none';
+  lastCalc=null;
+}
+
+document.querySelectorAll('input, select').forEach(el=>{
+  el.addEventListener('change',()=>{const f=el.closest('.field');if(f)f.classList.remove('field-error');});
+  el.addEventListener('input',()=>{const f=el.closest('.field');if(f)f.classList.remove('field-error');});
+});
+
+/* ════════════════════════════════════════════
+   1. MULTI-QUOTE MANAGEMENT SYSTEM
+════════════════════════════════════════════ */
+function getQuotes() { try{return JSON.parse(localStorage.getItem('phShieldQuotes')||'[]');}catch{return[];} }
+function setQuotes(q) { localStorage.setItem('phShieldQuotes',JSON.stringify(q)); }
+
+function genQuoteId() {
+  return 'QID-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,5).toUpperCase();
+}
+
+function saveCurrentQuote() {
+  if(!lastCalc){showToast('No calculation to save.','error');return;}
+  const quotes=getQuotes();
+  const qid=genQuoteId();
+  quotes.unshift({
+    qid, ts:new Date().toLocaleString('en-PH'),
+    id:lastCalc.id, age:lastCalc.age, gender:lastCalc.gender,
+    bmi:lastCalc.bmi, bp:lastCalc.bp, diabetic:lastCalc.diabetic,
+    smoker:lastCalc.smoker, region:lastCalc.region, children:lastCalc.children,
+    claims:lastCalc.claims, premium:lastCalc.premium,
+    risk:getRiskInfo(lastCalc.premium).label
+  });
+  setQuotes(quotes);
+  showToast(`Quote ${qid} saved successfully.`);
+  updateAdminStats();
+}
+
+function renderSavedQuotes() {
+  const quotes=getQuotes();
+  const c=$('quotes-container');
+  $('quote-count-badge').textContent=`${quotes.length} quote${quotes.length!==1?'s':''} saved`;
+  if(!quotes.length){
+    c.innerHTML='<div class="quotes-empty"><div class="eq-icon">📂</div><p>No saved quotes yet. Calculate a premium and click "Save Quote".</p></div>';
+    return;
+  }
+  const riskBadge=r=>{
+    const m={'Low Risk':'badge-low','Moderate Risk':'badge-mod','High Risk':'badge-high','Critical Risk':'badge-crit'};
+    return `<span class="badge-sm ${m[r]||'badge-low'}">${r}</span>`;
+  };
+  let html=`<table class="q-table"><thead><tr><th>Quote ID</th><th>Policy ID</th><th>Profile</th><th>Premium</th><th>Risk</th><th>Date</th><th>Actions</th></tr></thead><tbody>`;
+  quotes.forEach((q,i)=>{
+    html+=`<tr>
+      <td style="font-family:'Syne',sans-serif;font-size:11px;color:var(--blue-light)">${q.qid}</td>
+      <td>${q.id}</td>
+      <td style="color:var(--text-300);font-size:12px">Age ${q.age} · ${q.gender} · BMI ${q.bmi}</td>
+      <td style="font-weight:700;font-family:'Syne',sans-serif">${currency(q.premium)}</td>
+      <td>${riskBadge(q.risk)}</td>
+      <td style="color:var(--text-400);font-size:11.5px">${q.ts}</td>
+      <td><div class="q-actions">
+        <button class="btn btn-secondary btn-sm" onclick="loadQuote(${i})">Load</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteQuote(${i})">Del</button>
+      </div></td>
+    </tr>`;
+  });
+  html+='</tbody></table>';
+  c.innerHTML=html;
+}
+
+function deleteQuote(i) {
+  const q=getQuotes(); q.splice(i,1); setQuotes(q);
+  renderSavedQuotes(); showToast('Quote deleted.');
+}
+
+function clearAllQuotes() {
+  if(!confirm('Delete all saved quotes?')) return;
+  setQuotes([]); renderSavedQuotes(); showToast('All quotes cleared.');
+}
+
+function loadQuote(i) {
+  const q=getQuotes()[i];
+  $('inp-id').value=q.id; $('inp-age').value=q.age; $('inp-gender').value=q.gender;
+  $('inp-bmi').value=q.bmi; $('inp-bp').value=q.bp; $('inp-diab').value=q.diabetic;
+  $('inp-smoker').value=q.smoker; $('inp-region').value=q.region;
+  $('inp-children').value=q.children; $('inp-claims').value=q.claims;
+  navTo('page-quote');
+  setTimeout(()=>runCalculation(),200);
+}
+
+/* ════════════════════════════════════════════
+   2. UNDERWRITING EXPLANATION ENGINE
+════════════════════════════════════════════ */
+function generateExplanation(data, premium, riskLabel) {
+  const factors=[], tags=[];
+  let base='The estimated annual premium of '+currency(premium)+' reflects ';
+
+  if(data.smoker==='Yes'){factors.push('active smoking (high mortality and morbidity risk)');tags.push({label:'🚬 Smoker +₱18,000',type:'risk'});}
+  if(data.diabetic==='Yes'){factors.push('diabetic status (chronic disease loading)');tags.push({label:'💉 Diabetic +₱15,000',type:'risk'});}
+  if(data.bp==='Hypertension Stage 2'){factors.push('Stage 2 Hypertension (critical cardiovascular risk)');tags.push({label:'❤️ Hypertension Stage 2 +₱12,000',type:'risk'});}
+  else if(data.bp==='Hypertension Stage 1'){factors.push('Stage 1 Hypertension (elevated cardiovascular risk)');tags.push({label:'❤️ Hypertension Stage 1 +₱7,000',type:'risk'});}
+  else if(data.bp==='Elevated'){factors.push('elevated blood pressure');tags.push({label:'❤️ Elevated BP +₱3,000',type:'mod'});}
+  if(data.bmi>=30){factors.push('obese BMI classification');tags.push({label:`⚖️ BMI ${data.bmi.toFixed(1)} Obese +₱9,000`,type:'risk'});}
+  else if(data.bmi>=25){factors.push('overweight BMI');tags.push({label:`⚖️ BMI ${data.bmi.toFixed(1)} Overweight +₱4,000`,type:'mod'});}
+  if(data.age>=56){factors.push('senior age bracket (56–65+)');tags.push({label:`🎂 Age ${data.age} +₱20,000`,type:'risk'});}
+  else if(data.age>=46){factors.push('middle-senior age bracket');tags.push({label:`🎂 Age ${data.age} +₱12,000`,type:'mod'});}
+  else if(data.age>=36){factors.push('mid-career age bracket');tags.push({label:`🎂 Age ${data.age} +₱7,000`,type:'mod'});}
+  if(data.claims>150000){factors.push('high prior claims history (₱150K+ tier)');tags.push({label:`📑 Claims +₱15,000`,type:'risk'});}
+  else if(data.claims>50000){factors.push('moderate prior claims history');tags.push({label:`📑 Claims +₱7,000`,type:'mod'});}
+  if(data.region==='NCR'){tags.push({label:'📍 NCR Region +₱8,000',type:'mod'});}
+  if(data.children>0){tags.push({label:`👨‍👩‍👧 ${data.children} Dependent(s) +₱${(data.children*3000).toLocaleString()}`,type:'mod'});}
+
+  if(factors.length===0){
+    base+='a generally low-risk profile with minimal adjustments. No major risk factors detected. Standard 2026 base rate applies with regional and demographic modifiers only.';
+    tags.push({label:'✅ No Major Risk Factors',type:'ok'});
+  } else {
+    base+='risk loadings applied for the following factors: <strong>'+factors.join(', ')+'</strong>. Reducing or eliminating these risk factors could significantly lower your annual premium.';
+  }
+
+  base+=` Under the 2026 Philippine actuarial model, this profile is classified as <strong>${riskLabel}</strong>.`;
+
+  $('exp-text').innerHTML=base;
+  $('exp-factors').innerHTML=tags.map(t=>`<span class="exp-tag exp-tag-${t.type}">${t.label}</span>`).join('');
+}
+
+/* ════════════════════════════════════════════
+   3. ACTUARIAL RISK DASHBOARD
+════════════════════════════════════════════ */
+function renderDashboard() {
+  if(!lastCalc){$('dash-empty').style.display='block';$('dash-content').style.display='none';return;}
+  $('dash-empty').style.display='none';$('dash-content').style.display='block';
+
+  const {rows,premium,BASE} = lastCalc;
+  const allItems=[{factor:'Base Rate',amount:BASE},...rows];
+  const total=premium;
+
+  // Bar chart
+  const barColors=['#2b7fff','#10c98f','#f5a623','#f26522','#e8323e','#7c5cfc','#00cdd6','#ff6b81','#a8e063'];
+  let barsHtml='';
+  allItems.forEach((item,i)=>{
+    if(!item.amount) return;
+    const pct=Math.round((item.amount/total)*100);
+    barsHtml+=`<div class="bar-row">
+      <div class="bar-label" style="font-size:11px">${item.factor}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%;background:${barColors[i%barColors.length]}" data-w="${pct}%"></div></div>
+      <div class="bar-pct">${pct}%</div>
+    </div>`;
+  });
+  $('bar-chart').innerHTML=barsHtml;
+  setTimeout(()=>{
+    document.querySelectorAll('.bar-fill').forEach(b=>{b.style.width=b.dataset.w;});
+  },100);
+
+  // Donut canvas
+  drawDonut(allItems.filter(i=>i.amount>0), total);
+
+  // Table
+  let thtml='';
+  allItems.forEach((item,i)=>{
+    if(!item.amount) return;
+    const pct=((item.amount/total)*100).toFixed(1);
+    const impact=item.amount>=15000?'<span class="badge-sm badge-crit">Critical</span>':
+      item.amount>=7000?'<span class="badge-sm badge-high">High</span>':
+      item.amount>=3000?'<span class="badge-sm badge-mod">Moderate</span>':
+      '<span class="badge-sm badge-low">Low</span>';
+    thtml+=`<tr><td>${item.factor}</td><td>${currency(item.amount)}</td><td>${pct}%</td><td>${impact}</td></tr>`;
+  });
+  $('dash-table').innerHTML=thtml;
+}
+
+function drawDonut(items, total) {
+  const canvas=$('donut-canvas');
+  const ctx=canvas.getContext('2d');
+  const cx=canvas.width/2, cy=canvas.height/2, r=80, ir=52;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const colors=['#2b7fff','#10c98f','#f5a623','#f26522','#e8323e','#7c5cfc','#00cdd6','#ff6b81'];
+  let angle=-Math.PI/2;
+  items.forEach((item,i)=>{
+    const slice=(item.amount/total)*Math.PI*2;
+    ctx.beginPath();ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r,angle,angle+slice);ctx.closePath();
+    ctx.fillStyle=colors[i%colors.length];ctx.fill();
+    angle+=slice;
+  });
+  // Donut hole
+  ctx.beginPath();ctx.arc(cx,cy,ir,0,Math.PI*2);
+  ctx.fillStyle='#0a1828';ctx.fill();
+  // Center text
+  ctx.fillStyle='#fff';ctx.font='bold 13px Syne,sans-serif';ctx.textAlign='center';
+  ctx.fillText(currency(total),cx,cy-4);
+  ctx.fillStyle='#7e96b8';ctx.font='10px Inter,sans-serif';
+  ctx.fillText('Annual Premium',cx,cy+14);
+
+  // Legend
+  let legend='';
+  items.forEach((item,i)=>{
+    const pct=((item.amount/total)*100).toFixed(1);
+    legend+=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:11.5px;color:var(--text-300)">
+      <div style="width:10px;height:10px;border-radius:3px;background:${colors[i%colors.length]};flex-shrink:0"></div>
+      <span>${item.factor}</span><span style="margin-left:auto;font-weight:700;color:var(--text-100)">${pct}%</span>
+    </div>`;
+  });
+  $('donut-legend').innerHTML=legend;
+}
+
+/* ════════════════════════════════════════════
+   4. SCENARIO SIMULATOR
+════════════════════════════════════════════ */
+const scenarios=[
+  {id:'no-smoke',icon:'🚭',title:'Remove Smoking',desc:'If applicant quits smoking',fn:d=>({...d,smoker:'No'})},
+  {id:'normal-bmi',icon:'⚖️',title:'Normal BMI',desc:'If BMI reduced to 22.5',fn:d=>({...d,bmi:22.5})},
+  {id:'no-claims',icon:'📑',title:'No Claim History',desc:'If past claims were ₱0',fn:d=>({...d,claims:0})},
+  {id:'mindanao',icon:'📍',title:'Mindanao Region',desc:'If policy based in Mindanao',fn:d=>({...d,region:'Mindanao'})},
+  {id:'no-diabetes',icon:'💉',title:'Non-Diabetic',desc:'If no diabetic condition',fn:d=>({...d,diabetic:'No'})},
+  {id:'normal-bp',icon:'❤️',title:'Normal BP',desc:'If blood pressure normalized',fn:d=>({...d,bp:'Normal'})},
+];
+
+function renderScenarios() {
+  if(!lastCalc){$('scenario-empty').style.display='block';$('scenario-content').style.display='none';return;}
+  $('scenario-empty').style.display='none';$('scenario-content').style.display='block';
+  $('sc-baseline').textContent=currency(lastCalc.premium);
+
+  const grid=$('scenario-grid');
+  grid.innerHTML=scenarios.map(s=>{
+    const modData=s.fn(lastCalc);
+    const {premium:newPrem}=calcPremium(modData.age,modData.bmi,modData.bp,modData.diabetic,modData.children,modData.smoker,modData.region,modData.claims);
+    const diff=lastCalc.premium-newPrem;
+    const isSave=diff>0;
+    return `<div class="scenario-card" id="sc-${s.id}" onclick="showScenarioDetail('${s.id}')">
+      <div style="font-size:24px">${s.icon}</div>
+      <div class="sc-title">${s.title}</div>
+      <div class="sc-desc">${s.desc}</div>
+      <div class="sc-saving ${isSave?'':'negative'}">${isSave?'Save ':'+'} ${currency(Math.abs(diff))}</div>
+      <div class="sc-saving-label">vs. current premium</div>
+      <div style="font-size:11px;color:var(--text-400)">New: ${currency(newPrem)}</div>
+    </div>`;
+  }).join('');
+}
+
+function showScenarioDetail(sid) {
+  document.querySelectorAll('.scenario-card').forEach(c=>c.classList.remove('selected'));
+  const card=$(`sc-${sid}`);if(card)card.classList.add('selected');
+  const s=scenarios.find(x=>x.id===sid);
+  if(!s||!lastCalc)return;
+  const modData=s.fn(lastCalc);
+  const {premium:newPrem,rows}=calcPremium(modData.age,modData.bmi,modData.bp,modData.diabetic,modData.children,modData.smoker,modData.region,modData.claims);
+  const diff=lastCalc.premium-newPrem;
+  const isSave=diff>0;
+  $('sc-comparison').style.display='block';
+  $('sc-comparison-body').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px;flex-wrap:wrap">
+      <div style="text-align:center;padding:20px;background:var(--card-bg2);border-radius:12px;border:1px solid var(--card-border)">
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-400);margin-bottom:8px">Current Premium</div>
+        <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--text-100)">${currency(lastCalc.premium)}</div>
+      </div>
+      <div style="text-align:center;padding:20px;background:var(--card-bg2);border-radius:12px;border:1px solid var(--card-border)">
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-400);margin-bottom:8px">Scenario: ${s.title}</div>
+        <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--emerald)">${currency(newPrem)}</div>
+      </div>
+      <div style="text-align:center;padding:20px;background:${isSave?'var(--emerald-bg)':'var(--risk-crit-bg)'};border-radius:12px;border:1px solid ${isSave?'var(--emerald-bdr)':'var(--risk-crit-bdr)'}">
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-400);margin-bottom:8px">${isSave?'Annual Savings':'Additional Cost'}</div>
+        <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:${isSave?'var(--emerald)':'var(--risk-crit)'}">${currency(Math.abs(diff))}</div>
+        <div style="font-size:11px;color:var(--text-400);margin-top:4px">${currency(Math.round(Math.abs(diff)/12))}/month</div>
+      </div>
+    </div>
+    <div style="padding:14px 16px;background:var(--blue-bg);border:1px solid var(--blue-bdr);border-radius:10px;font-size:13px;color:var(--text-200)">
+      ${isSave
+        ? `💡 By applying "<strong>${s.title}</strong>", this applicant could save ${currency(diff)} annually (${currency(Math.round(diff/12))}/month). This represents a <strong>${((diff/lastCalc.premium)*100).toFixed(1)}%</strong> reduction in premium.`
+        : `📌 Applying "<strong>${s.title}</strong>" would increase the premium by ${currency(Math.abs(diff))} annually. The region adjustment reflects higher healthcare costs in that area.`
+      }
+    </div>`;
+}
+
+/* ════════════════════════════════════════════
+   5. CORPORATE GROUP MODE
+════════════════════════════════════════════ */
+let empCount=0;
+
+function toggleCorpMode() {
+  const on=$('corp-toggle').checked;
+  $('corp-disabled').style.display=on?'none':'block';
+  $('corp-enabled').style.display=on?'block':'none';
+  if(on&&empCount===0){addEmployee();addEmployee();}
+}
+
+function addEmployee() {
+  empCount++;
+  const list=$('corp-emp-list');
+  const div=document.createElement('div');
+  div.className='corp-emp-row';
+  div.id=`emp-${empCount}`;
+  div.innerHTML=`
+    <div class="corp-emp-num">${empCount}</div>
+    <div class="field"><label>Age</label><input type="number" min="18" max="100" placeholder="35" class="emp-age"></div>
+    <div class="field"><label>BMI</label><input type="number" min="10" max="60" step="0.1" placeholder="24.0" class="emp-bmi"></div>
+    <div class="field"><label>Smoker</label><select class="emp-smoker"><option value="No">No</option><option value="Yes">Yes</option></select></div>
+    <div class="field"><label>Diabetic</label><select class="emp-diab"><option value="No">No</option><option value="Yes">Yes</option></select></div>
+    <button class="btn btn-danger btn-sm" onclick="removeEmployee(${empCount})" style="margin-top:22px;flex-shrink:0">✕</button>`;
+  list.appendChild(div);
+}
+
+function removeEmployee(id) {
+  const el=$(`emp-${id}`);if(el)el.remove();
+}
+
+function calcGroupPremium() {
+  const rows=document.querySelectorAll('.corp-emp-row');
+  if(!rows.length){showToast('Add at least one employee.','error');return;}
+  const premiums=[];
+  rows.forEach(row=>{
+    const age=parseInt(row.querySelector('.emp-age')?.value)||30;
+    const bmi=parseFloat(row.querySelector('.emp-bmi')?.value)||24;
+    const smoker=row.querySelector('.emp-smoker')?.value||'No';
+    const diabetic=row.querySelector('.emp-diab')?.value||'No';
+    const {premium}=calcPremium(age,bmi,'Normal',diabetic,0,smoker,'NCR',0);
+    premiums.push(premium);
+  });
+  const total=premiums.reduce((a,b)=>a+b,0);
+  const avg=Math.round(total/premiums.length);
+  const lowRisk=premiums.filter(p=>p<=30000).length;
+  const highRisk=premiums.filter(p=>p>55000).length;
+  const avgRisk=getRiskInfo(avg);
+  const maxPrem=Math.max(...premiums);
+  const corpRating=avg<=35000?'A — Low Exposure':avg<=55000?'B — Moderate Exposure':avg<=75000?'C — High Exposure':'D — Critical Exposure';
+
+  $('corp-result').style.display='block';
+  $('corp-summary').innerHTML=`
+    <div class="corp-stat"><div class="corp-stat-val">${premiums.length}</div><div class="corp-stat-lbl">Employees</div></div>
+    <div class="corp-stat"><div class="corp-stat-val">${currency(total)}</div><div class="corp-stat-lbl">Total Group Premium</div></div>
+    <div class="corp-stat"><div class="corp-stat-val">${currency(avg)}</div><div class="corp-stat-lbl">Avg Premium</div></div>
+    <div class="corp-stat"><div class="corp-stat-val">${currency(maxPrem)}</div><div class="corp-stat-lbl">Highest Risk Premium</div></div>
+    <div class="corp-stat"><div class="corp-stat-val">${lowRisk}</div><div class="corp-stat-lbl">Low-Risk Employees</div></div>
+    <div class="corp-stat"><div class="corp-stat-val">${highRisk}</div><div class="corp-stat-lbl">High-Risk Employees</div></div>
+    <div class="corp-stat">
+      <div class="corp-stat-lbl" style="margin-bottom:6px">Avg Risk Level</div>
+      <div class="corp-rating ${avgRisk.cls}">${avgRisk.label}</div>
+    </div>
+    <div class="corp-stat">
+      <div class="corp-stat-lbl" style="margin-bottom:6px">Corporate Rating</div>
+      <div style="font-size:13px;font-weight:700;color:var(--text-100)">${corpRating}</div>
+    </div>`;
+  $('corp-result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ════════════════════════════════════════════
+   6. BROKER ADMIN DASHBOARD
+════════════════════════════════════════════ */
+let sessionStats={total:0,premiums:[],risks:[]};
+
+function updateAdminStats(premium, risk) {
+  if(premium&&risk){
+    sessionStats.total++;
+    sessionStats.premiums.push(premium);
+    sessionStats.risks.push(risk);
+  }
+}
+
+function renderAdminDash() {
+  const quotes=getQuotes();
+  const allPremiums=[...quotes.map(q=>q.premium),...sessionStats.premiums];
+  const allRisks=[...quotes.map(q=>q.risk),...sessionStats.risks];
+  const totalQuotes=quotes.length+sessionStats.total;
+  const avgPrem=allPremiums.length?Math.round(allPremiums.reduce((a,b)=>a+b,0)/allPremiums.length):0;
+  const maxPrem=allPremiums.length?Math.max(...allPremiums):0;
+  const lowCount=allRisks.filter(r=>r==='Low Risk').length;
+  const critCount=allRisks.filter(r=>r==='Critical Risk').length;
+  const lowPct=allRisks.length?Math.round((lowCount/allRisks.length)*100):0;
+  const highPct=allRisks.length?Math.round(((allRisks.filter(r=>r==='High Risk').length+critCount)/allRisks.length)*100):0;
+
+  $('admin-kpis').innerHTML=`
+    <div class="kpi-card"><div class="kpi-icon">📋</div><div class="kpi-val">${totalQuotes}</div><div class="kpi-label">Total Quotes</div><div class="kpi-delta">↑ Session + Saved</div></div>
+    <div class="kpi-card"><div class="kpi-icon">💰</div><div class="kpi-val">${avgPrem?currency(avgPrem):'—'}</div><div class="kpi-label">Avg Premium</div></div>
+    <div class="kpi-card"><div class="kpi-icon">⚠️</div><div class="kpi-val">${maxPrem?currency(maxPrem):'—'}</div><div class="kpi-label">Highest Risk Profile</div></div>
+    <div class="kpi-card"><div class="kpi-icon">✅</div><div class="kpi-val">${lowPct}%</div><div class="kpi-label">Low-Risk Rate</div></div>
+    <div class="kpi-card"><div class="kpi-icon">🔴</div><div class="kpi-val">${highPct}%</div><div class="kpi-label">High/Critical Rate</div></div>
+  `;
+
+  const riskDist={'Low Risk':0,'Moderate Risk':0,'High Risk':0,'Critical Risk':0};
+  allRisks.forEach(r=>{if(riskDist[r]!==undefined)riskDist[r]++;});
+  const riskColors={'Low Risk':'var(--risk-low)','Moderate Risk':'var(--risk-mod)','High Risk':'var(--risk-high)','Critical Risk':'var(--risk-crit)'};
+  let barsHtml='';
+  Object.entries(riskDist).forEach(([label,count])=>{
+    const pct=allRisks.length?Math.round((count/allRisks.length)*100):0;
+    barsHtml+=`<div class="bar-row">
+      <div class="bar-label" style="font-size:11px;white-space:nowrap">${label}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${riskColors[label]}"></div></div>
+      <div class="bar-pct">${count}</div>
+    </div>`;
+  });
+  $('admin-risk-bars').innerHTML=barsHtml||'<p style="color:var(--text-400);font-size:13px">No data yet.</p>';
+
+  const recent=quotes.slice(0,6);
+  $('admin-recent').innerHTML=recent.length
+    ? recent.map(q=>`<li><span style="font-size:11.5px;color:var(--text-300)">${q.qid} — ${q.ts.split(',')[0]}</span><span>${currency(q.premium)}</span></li>`).join('')
+    : '<li style="color:var(--text-400)">No saved quotes.</li>';
+}
+
+/* ════════════════════════════════════════════
+   PAGE HOOKS
+════════════════════════════════════════════ */
+// Intercept nav clicks to refresh dashboard data
+const origNavTo = navTo;
+document.querySelectorAll('.nav-item').forEach(n=>{
+  n.addEventListener('click',()=>{
+    const match=n.getAttribute('onclick')?.match(/navTo\('(.+?)'\)/);
+    if(!match) return;
+    const pid=match[1];
+    if(pid==='page-dashboard') renderDashboard();
+    if(pid==='page-scenario') renderScenarios();
+  });
+});
+
+// On page load init admin
+renderAdminDash();
+</script>
+</body>
+</html>
